@@ -151,14 +151,17 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   // Save user to localStorage whenever user changes
+  // Skipped until the initial load finishes, otherwise the empty initial state
+  // would wipe the stored session before it is restored.
   useEffect(() => {
+    if (isLoading) return;
     if (user) {
       localStorage.setItem('jobPortalUser', JSON.stringify(user));
     } else {
       localStorage.removeItem('jobPortalUser');
       localStorage.removeItem('authToken');
     }
-  }, [user]);
+  }, [user, isLoading]);
 
   const login = async (email, password, userType) => {
     setIsLoading(true);
