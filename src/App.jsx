@@ -7,6 +7,7 @@ import { JobsDataProvider } from "./contexts/JobsDataContext";
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 import ProtectedRoute from "./components/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute";
 import Home from "./pages/Home";
 import Jobs from "./pages/Jobs";
 import JobDetail from "./pages/JobDetail";
@@ -130,8 +131,8 @@ function App() {
                   />
 
                   {/* Auth Routes */}
-                  <Route path="login" element={<Login />} />
-                  <Route path="register" element={<Register />} />
+                  <Route path="login" element={<PublicRoute><Login /></PublicRoute>} />
+                  <Route path="register" element={<PublicRoute><Register /></PublicRoute>} />
 
                   {/* Contact Route */}
                   <Route path="contact" element={<Contact />} />
